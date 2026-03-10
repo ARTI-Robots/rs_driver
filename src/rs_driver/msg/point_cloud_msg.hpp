@@ -59,7 +59,17 @@ struct PointXYZIRTF : public PointXYZIRT
 {
   uint8_t feature;
 };
+
+struct PointXYZDIF
+{
+  float x;
+  float y;
+  float z;
+  float depth;
+  float intensity;
+};
 #pragma pack(pop)
+static_assert(sizeof(PointXYZDIF) == 5 * sizeof(float), "Unexpected padding");
 
 template <typename T_Point>
 class PointCloudT
